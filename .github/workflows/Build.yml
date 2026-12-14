@@ -1,5 +1,5 @@
-name: Build Jarvis APK
-on: [push]
+name: Build APK
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,5 +13,5 @@ jobs:
       - run: cd jarvis_app && flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
-          name: Jarvis-APK
+          name: jarvis-apk
           path: jarvis_app/build/app/outputs/flutter-apk/app-release.apk

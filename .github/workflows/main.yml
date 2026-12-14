@@ -1,12 +1,17 @@
 name: Unzip
 on: [push]
+permissions:
+  contents: write
 jobs:
   unzip:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o jarvis_app.zip
-      - run: rm jarvis_app.zip
-      - uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: Unzipped Jarvis
+      - run: unzip -o jarvis_app.zip || true
+      - run: rm -f jarvis_app.zip
+      - run: |
+          git config user.name "Jarvis"
+          git config user.email "jarvis@bot.com"
+          git add .
+          git commit -m "Unzipped Jarvis" || echo "Nothing to commit"
+          git push

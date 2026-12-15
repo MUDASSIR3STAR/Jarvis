@@ -24,6 +24,9 @@ jobs:
           set -e
           bash part2.sh
           bash part3.sh
+          bash part4.sh
+          bash part5.sh
+          bash party.sh
           cat > settings.gradle.kts <<'JARVIS_EOF'
           pluginManagement {
               repositories {

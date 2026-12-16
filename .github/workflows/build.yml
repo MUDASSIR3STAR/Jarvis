@@ -12,11 +12,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
+          flutter-version: '3.22.0'
           channel: 'stable'
       - run: cd jarvis_app && flutter pub get
       - run: cd jarvis_app && flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: Jarvis-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: jarvis_app/build/app/outputs/flutter-apk/app-release.apk

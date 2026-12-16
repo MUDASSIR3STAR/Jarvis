@@ -28,6 +28,7 @@ jobs:
           bash part4.sh
           bash part5.sh
           bash part6.sh
+          bash part7.sh
       - name: Build APK
         run: gradle assembleDebug --no-daemon --stacktrace
       - name: Publish APK to Releases

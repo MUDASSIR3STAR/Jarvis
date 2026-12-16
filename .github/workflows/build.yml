@@ -14,8 +14,8 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter pub get
-      - run: flutter build apk --release
+      - run: cd jarvis_app && flutter pub get
+      - run: cd jarvis_app && flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: Jarvis-APK
